@@ -157,6 +157,25 @@
     });
   });
 
+  /* ---------- Video: prima si allarga, poi la didascalia; parte solo quando si vede ---------- */
+  $$('.p-video').forEach(function (s) {
+    var pin = s.querySelector('.p-video__pin'), box = s.querySelector('.p-video__box'), v = s.querySelector('video');
+    v.removeAttribute('controls');
+    var margini = function () {
+      var w = pin.clientWidth, h = pin.clientHeight, bw = w <= 720 ? w * 0.86 : w * 0.46, bh = bw * 9 / 16;
+      return 'inset(' + Math.max(0, (h - bh) / 2) + 'px ' + (w - bw) / 2 + 'px round ' + (w <= 720 ? 14 : 18) + 'px)';
+    };
+    var tl = gsap.timeline({ scrollTrigger: { trigger: s, start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true } })
+      .fromTo(box, { clipPath: margini }, { clipPath: 'inset(0px 0px round 0px)', ease: 'power2.inOut', duration: 1 });
+    var cap = s.querySelector('.p-video__didascalia');
+    if (cap) tl.fromTo(cap, { opacity: 0 }, { opacity: 1, duration: 0.3 });
+    tl.to({}, { duration: 0.3 });
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else v.pause();
+    }, { threshold: 0.2 }).observe(box);
+  });
+
   /* ---------- Capitolo: il titolo sale una volta ---------- */
   $$('.p-capitolo').forEach(function (s) {
     gsap.from(s.querySelectorAll('.p-capitolo__numero, h2, .p-capitolo__testo'), {

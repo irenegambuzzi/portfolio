@@ -265,6 +265,18 @@
   .p-sequenza__riga--inversa .p-sequenza__foto:last-child{align-self:flex-start}
 }
 
+/* ---------- Video: parte piccolo e si allarga a tutto schermo ---------- */
+.p-video{background:#000;color:#fff;padding:12vh var(--pad)}
+.p-video__pin{display:flex;flex-direction:column;gap:20px;max-width:1200px;margin:0 auto}
+.p-video__box{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#111}
+.p-video__box video{width:100%;height:100%;object-fit:cover}
+.p-video__didascalia{font-weight:500}
+.motion .p-video{height:260vh;padding:0}
+.motion .p-video__pin{position:sticky;top:0;height:100svh;max-width:none;display:block;overflow:hidden}
+.motion .p-video__box{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;clip-path:inset(calc(50% - 12.9375vw) 27vw round 18px)}
+.motion .p-video__didascalia{position:absolute;left:var(--pad);right:var(--pad);bottom:6vh;opacity:0;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+@media (max-width:720px){.motion .p-video__box{clip-path:inset(calc(50% - 24.1875vw) 7vw round 14px)}}
+
 /* ---------- Capitolo: un titolo che separa le parti della pagina ---------- */
 .p-capitolo{background:var(--p-chiaro);color:var(--p-scuro);padding:22vh var(--pad) 8vh}
 .p-capitolo__numero{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
