@@ -74,6 +74,8 @@
 .p-colori__campione--1{background:var(--p-scuro);color:#fff}
 .p-colori__campione--2{background:var(--p-medio);color:#fff}
 .p-colori__campione--3{background:var(--p-chiaro);color:var(--p-scuro)}
+/* campioni in più, con il colore scritto nell'HTML: style="--c:#…; --t:#fff" */
+.p-colori__campione--libero{background:var(--c);color:var(--t,#fff)}
 .p-colori__nome{font-size:clamp(64px,19vw,320px)}
 .p-colori__meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:20px;font-weight:500}
 .motion .p-colori__campione{position:sticky;top:0;height:100svh}
