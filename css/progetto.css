@@ -50,6 +50,7 @@
 .p-logo__segno{
   width:62%;aspect-ratio:283/275;
   background:var(--p-logo) center/contain no-repeat;
+  mix-blend-mode:multiply; /* il fondo bianco del file sparisce nel disco */
 }
 .p-logo__testo{justify-self:start;max-width:34ch}
 .p-logo__titolo{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;opacity:.75}
@@ -226,6 +227,47 @@
   .motion .p-fogli__testo p{font-size:20px}
   .motion .p-fogli__tavolo li{width:44vw;top:66%}
 }
+
+.p-fogli--scuro{background:var(--p-scuro)}
+
+/* ---------- Grande: una foto che si apre a tutto schermo ---------- */
+.p-grande{background:var(--p-chiaro);padding:10vh var(--pad)}
+.p-grande__cornice{overflow:hidden;border-radius:6px}
+.p-grande__cornice img{width:100%;height:auto}
+.p-grande figcaption{margin-top:12px;font-size:14px;color:color-mix(in srgb,var(--p-scuro) 70%,transparent)}
+.motion .p-grande{height:220vh;padding:0}
+.motion .p-grande__pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.motion .p-grande__cornice{position:absolute;inset:0;border-radius:0;clip-path:inset(22% 24% round 12px)}
+.motion .p-grande__cornice img{height:100%;object-fit:cover}
+.motion .p-grande figcaption{position:absolute;left:var(--pad);bottom:4vh;margin:0;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5);opacity:0}
+
+/* ---------- Sequenza: coppie di foto impaginate come una rivista ---------- */
+.p-sequenza{background:var(--p-chiaro);color:var(--p-scuro);padding:14vh var(--pad);display:flex;flex-direction:column;gap:clamp(64px,14vh,160px)}
+.p-sequenza__riga{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px);align-items:start}
+.p-sequenza__foto{margin:0}
+.p-sequenza__foto:first-child{grid-column:2 / span 5}
+.p-sequenza__foto:last-child{grid-column:8 / span 4;margin-top:22vh}
+.p-sequenza__riga--inversa .p-sequenza__foto:first-child{grid-column:7 / span 5;grid-row:1}
+.p-sequenza__riga--inversa .p-sequenza__foto:last-child{grid-column:2 / span 4;grid-row:1}
+/* foto orizzontali: più larghe */
+.p-sequenza__foto--larga:first-child{grid-column:1 / span 7}
+.p-sequenza__riga--inversa .p-sequenza__foto--larga:first-child{grid-column:6 / span 7}
+.p-sequenza__cornice{overflow:hidden;border-radius:4px}
+.p-sequenza__cornice img{width:100%;height:auto}
+.p-sequenza figcaption{margin-top:10px;font-size:14px;opacity:.75}
+.motion .p-sequenza__cornice{clip-path:inset(100% 0 0 0)}
+.motion .p-sequenza__cornice img{transform:scale(1.12)}
+@media (max-width:720px){
+  .p-sequenza__riga{display:flex;flex-direction:column;gap:28px}
+  .p-sequenza__foto:last-child{margin-top:0;width:72%;align-self:flex-end}
+  .p-sequenza__riga--inversa .p-sequenza__foto:last-child{align-self:flex-start}
+}
+
+/* ---------- Capitolo: un titolo che separa le parti della pagina ---------- */
+.p-capitolo{background:var(--p-chiaro);color:var(--p-scuro);padding:22vh var(--pad) 8vh}
+.p-capitolo__numero{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+.p-capitolo h2{font-size:clamp(56px,11vw,190px)}
+.p-capitolo__testo{margin-top:32px;max-width:46ch;font-size:clamp(18px,1.5vw,21px)}
 
 /* ---------- Galleria orizzontale di foto ---------- */
 .p-galleria{background:var(--p-scuro);color:#fff;padding:16vh 0}

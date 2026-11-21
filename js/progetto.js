@@ -135,6 +135,36 @@
     tf.to({}, { duration: 0.4 });
   }
 
+  /* ---------- Grande: prima la foto si apre, poi la didascalia ---------- */
+  $$('.p-grande').forEach(function (s) {
+    var tl = gsap.timeline({ scrollTrigger: { trigger: s, start: 'top top', end: 'bottom bottom', scrub: 1 } });
+    tl.fromTo(s.querySelector('.p-grande__cornice'), { clipPath: 'inset(22% 24% round 12px)' },
+      { clipPath: 'inset(0% 0% round 0px)', ease: 'power2.inOut', duration: 1 })
+      .fromTo(s.querySelector('.p-grande__cornice img'), { scale: 1.2 }, { scale: 1, ease: 'power2.out', duration: 1 }, '<');
+    var cap = s.querySelector('figcaption');
+    if (cap) tl.fromTo(cap, { opacity: 0 }, { opacity: 1, duration: 0.3 });
+    tl.to({}, { duration: 0.3 });
+  });
+
+  /* ---------- Sequenza: ogni foto si scopre quando arriva, poi scorre appena ---------- */
+  $$('.p-sequenza__cornice').forEach(function (c) {
+    var img = c.querySelector('img');
+    gsap.timeline({ scrollTrigger: { trigger: c, start: 'top 85%', once: true } })
+      .fromTo(c, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'expo.out' });
+    gsap.fromTo(img, { scale: 1.12, yPercent: -4 }, {
+      scale: 1.12, yPercent: 4, ease: 'none',
+      scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+  });
+
+  /* ---------- Capitolo: il titolo sale una volta ---------- */
+  $$('.p-capitolo').forEach(function (s) {
+    gsap.from(s.querySelectorAll('.p-capitolo__numero, h2, .p-capitolo__testo'), {
+      y: 40, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.15,
+      scrollTrigger: { trigger: s, start: 'top 70%', once: true }
+    });
+  });
+
   /* ---------- Galleria: lo scroll verticale la muove in orizzontale (solo computer) ---------- */
   if ($('.p-galleria__track')) {
     gsap.matchMedia().add('(min-width: 821px)', function () {
