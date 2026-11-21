@@ -212,6 +212,7 @@ a.card:hover h3{text-decoration-color:currentColor}
 .chi__ritratto--vuoto{background:#e4e1d9}
 .chi h2{font-size:clamp(48px,8vw,130px);margin-bottom:28px}
 .chi p{font-size:clamp(19px,1.7vw,24px);line-height:1.45;max-width:36ch}
+.chi p + p{margin-top:18px}
 @media (max-width:720px){
   .chi{grid-template-columns:1fr}
   .chi__ritratto{max-width:240px}
@@ -247,6 +248,7 @@ a.card:hover h3{text-decoration-color:currentColor}
   background:#fff;color:#000;
 }
 .contatti h2{font-size:clamp(56px,13vw,220px)}
+.contatti__invito{margin-top:28px;max-width:38ch;font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:#333}
 .contatti__riga{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
 .contatti__pulsanti{display:flex;flex-wrap:wrap;gap:10px}
 .contatti__dati{color:#666;font-size:14px}
