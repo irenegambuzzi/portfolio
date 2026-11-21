@@ -117,7 +117,7 @@ html.lenis,html.lenis body{height:auto}
   font-size:15px;font-weight:500;
   pointer-events:none;
 }
-.bar a{text-decoration:none;pointer-events:auto;padding:6px 0}
+.bar a{text-decoration:none;pointer-events:auto;padding:6px 0;white-space:nowrap}
 .bar a:hover{text-decoration:underline;text-underline-offset:4px}
 .bar nav ul{display:flex;gap:clamp(14px,2.2vw,28px)}
 @media (max-width:420px){
