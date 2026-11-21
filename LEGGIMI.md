@@ -95,8 +95,6 @@ La pagina Pennisi è il modello.
 
 ## Cose da completare
 
-- Numero WhatsApp ed email: in `index.html`, sezione Contatti (commento "unico punto da modificare").
-- Partita IVA nel piè di pagina di `index.html` e della pagina progetto.
 - Logo originale dello Studio Pennisi: sostituisci `img/pennisi-logo.png` (o cambia `--p-logo` nel `<body>`).
 - Anno del logo: "Il logo · ANNO" nella pagina Pennisi.
 - Ritratto in "Chi sono": istruzioni nel commento in `index.html`.
