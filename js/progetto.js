@@ -1,0 +1,129 @@
+/* ==========================================================================
+   progetto.js — movimenti del modello "pagina progetto".
+   Funziona su ogni pagina che usa le sezioni .p-*: quelle che mancano
+   vengono semplicemente saltate.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var IG = window.IG || { motion: false };
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  // Le parole della frase si avvolgono in <span>: il testo resta quello scritto nell'HTML.
+  $$('[data-parole]').forEach(function (p) {
+    var parole = p.textContent.trim().split(/\s+/);
+    var frase = p.textContent.trim();
+    p.innerHTML = '<span class="visually-hidden">' + frase + '</span>' +
+      parole.map(function (w) { return '<span class="w" aria-hidden="true">' + w + '</span>'; }).join(' ');
+  });
+
+  /* ---------- Telefono: il carosello si sfoglia da solo ---------- */
+  (function sfoglia() {
+    var car = $('[data-sfoglia]');
+    if (!car || !IG.motion) return;
+    var nastro = $('.post__nastro', car);
+    var punti = $$('.post__punti i');
+    var n = nastro.children.length, k = 0, timer = null;
+    function avanti() {
+      k = (k + 1) % n;
+      nastro.style.transform = 'translateX(' + (-100 * k) + '%)';
+      punti.forEach(function (d, j) { d.classList.toggle('is-on', j === k); });
+    }
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { if (!timer) timer = setInterval(avanti, 2200); }
+      else { clearInterval(timer); timer = null; }
+    }).observe(car);
+  })();
+
+  if (!IG.motion) return; // da qui in poi solo movimento
+
+  var root = document.documentElement;
+  var attesa = root.classList.contains('shutter-in') ? 0.85 : 0.2; // prima si apre l'otturatore
+
+  /* ---------- 1 · Intro: prima il titolo, poi i dati ---------- */
+  if ($('.p-intro')) {
+    gsap.timeline({ delay: attesa })
+      .from('.p-intro .riga > span', { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.1 })
+      .from('.p-intro__dati > div', { opacity: 0, y: 20, duration: 0.7, stagger: 0.07 }, '-=0.3')
+      .from('.p-intro__indietro', { opacity: 0, duration: 0.4 });
+  }
+
+  /* ---------- 2 · Logo: il cerchio si disegna, poi il disco si apre ---------- */
+  if ($('.p-logo')) {
+    gsap.timeline({ scrollTrigger: { trigger: '.p-logo', start: 'top top', end: 'bottom bottom', scrub: 1 } })
+      .to('.p-logo__anello circle', { strokeDashoffset: 0, ease: 'none', duration: 1 })
+      .to('.p-logo__disco', { clipPath: 'circle(50% at 50% 50%)', ease: 'power2.inOut', duration: 1 })
+      .from('.p-logo__segno', { scale: 1.35, ease: 'power2.out', duration: 1 }, '<')
+      .to('.p-logo__testo', { opacity: 1, duration: 0.4 }, '+=0.1')
+      .to({}, { duration: 0.4 });
+  }
+
+  /* ---------- 3 · Colori: il nome sale mentre il campione copre il precedente ---------- */
+  $$('.p-colori__campione').forEach(function (s) {
+    gsap.from(s.querySelector('.p-colori__nome'), {
+      yPercent: 60, opacity: 0, ease: 'none',
+      scrollTrigger: { trigger: s, start: 'top bottom', end: 'top 25%', scrub: true }
+    });
+  });
+
+  /* ---------- 4 · Idea: una parola alla volta ---------- */
+  $$('[data-parole]').forEach(function (p) {
+    gsap.to(p.querySelectorAll('.w'), {
+      opacity: 1, stagger: 0.1, ease: 'none',
+      scrollTrigger: { trigger: p, start: 'top 80%', end: 'bottom 40%', scrub: true }
+    });
+  });
+
+  /* ---------- 5 · Carosello: il mazzo si apre a ventaglio ---------- */
+  var mazzo = $('.p-carosello__mazzo');
+  if (mazzo) {
+    var carte = $$('li', mazzo), n = carte.length, mezzo = (n - 1) / 2;
+    carte.forEach(function (c, i) {
+      gsap.set(c, { zIndex: n - i, rotate: (i - mezzo) * 2.2, y: i * -4 });
+    });
+    // distanza tra le carte: la più larga che resta dentro lo schermo
+    var passo = function () {
+      var w = window.innerWidth, cw = mazzo.offsetWidth;
+      var max = ((w / 2 - cw / 2 - 16) / mezzo) / cw * 100;
+      return Math.min(112, max);
+    };
+    var ft = gsap.timeline({
+      scrollTrigger: { trigger: '.p-carosello', start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true }
+    });
+    carte.forEach(function (c, i) {
+      var o = i - mezzo;
+      ft.to(c, {
+        xPercent: function () { return o * passo(); },
+        y: Math.abs(o) * 26, rotate: o * 4, rotationY: o * -9, z: -Math.abs(o) * 60,
+        ease: 'power3.inOut', duration: 1
+      }, 0);
+    });
+    ft.fromTo('.p-carosello__testo', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 })
+      .to({}, { duration: 0.3 });
+  }
+
+  /* ---------- 6 · Telefoni ---------- */
+  if ($('.p-telefoni')) {
+    gsap.from('.telefono', {
+      y: 120, rotate: function (i) { return i ? 5 : -5; }, opacity: 0,
+      duration: 1.3, ease: 'expo.out', stagger: 0.25,
+      scrollTrigger: { trigger: '.p-telefoni', start: 'top 70%', once: true }
+    });
+  }
+
+  /* ---------- 7 · Piano: due file di copertine in direzioni opposte ---------- */
+  if ($('.p-piano')) {
+    var st = { trigger: '.p-piano', start: 'top bottom', end: 'bottom top', scrub: true };
+    gsap.fromTo('.p-piano__fila--1', { xPercent: 0 }, { xPercent: -30, ease: 'none', scrollTrigger: st });
+    gsap.fromTo('.p-piano__fila--2', { xPercent: -30 }, { xPercent: 0, ease: 'none', scrollTrigger: Object.assign({}, st) });
+  }
+
+  /* ---------- 8 · Rubriche ---------- */
+  if ($('.p-rubriche')) {
+    gsap.from('.p-rubriche li', {
+      y: 50, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.15,
+      scrollTrigger: { trigger: '.p-rubriche', start: 'top 75%', once: true }
+    });
+  }
+})();

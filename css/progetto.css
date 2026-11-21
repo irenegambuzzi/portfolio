@@ -1,0 +1,195 @@
+/* ==========================================================================
+   progetto.css — modello per tutte le pagine progetto.
+   I colori di ogni progetto arrivano dal <body>:
+     --p-scuro   (fondo intro, copertine)
+     --p-medio   (secondo colore)
+     --p-chiaro  (fondo chiaro)
+     --p-logo    (url del logo)
+   ========================================================================== */
+.progetto{
+  --p-scuro:#222;
+  --p-medio:#555;
+  --p-chiaro:#f4f4f4;
+  background:var(--p-chiaro);
+}
+
+/* ---------- 1 · Intro ---------- */
+.p-intro{
+  min-height:100svh;
+  padding:clamp(96px,16vh,150px) var(--pad) 7vh;
+  display:flex;flex-direction:column;justify-content:space-between;gap:60px;
+  background:var(--p-scuro);color:#fff;
+}
+.p-intro__indietro{align-self:flex-start;text-decoration:none;font-weight:500;opacity:.85}
+.p-intro__indietro:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.p-intro h1{font-size:clamp(64px,min(14vw,19svh),230px)}
+.riga{display:block;overflow:hidden;padding-bottom:.04em}
+.riga > span{display:inline-block}
+.p-intro__dati{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;
+  border-top:1px solid rgba(255,255,255,.3);padding-top:20px;font-size:15px;
+}
+.p-intro__dati dt{color:rgba(255,255,255,.7);margin-bottom:6px}
+@media (max-width:820px){.p-intro__dati{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:380px){.p-intro__dati{grid-template-columns:1fr}}
+
+/* ---------- 2 · Logo che nasce ---------- */
+.p-logo{background:var(--p-chiaro);color:var(--p-scuro)}
+.p-logo__pin{
+  position:relative;min-height:100svh;overflow:hidden;
+  padding:12vh var(--pad);
+  display:grid;place-items:center;grid-template-rows:auto auto;gap:6vh;
+}
+.p-logo__anello,.p-logo__disco{grid-area:1/1}
+.p-logo__anello{width:min(80vw,620px,74svh);aspect-ratio:1;transform:rotate(-90deg)}
+.p-logo__anello circle{fill:none;stroke:var(--p-scuro);stroke-width:.5;stroke-dasharray:1;stroke-dashoffset:0}
+.p-logo__disco{
+  width:min(70vw,540px,64svh);aspect-ratio:1;border-radius:50%;
+  background:#fff;display:grid;place-items:center;
+}
+.p-logo__segno{
+  width:62%;aspect-ratio:283/275;
+  background:var(--p-logo) center/contain no-repeat;
+}
+.p-logo__testo{justify-self:start;max-width:34ch}
+.p-logo__titolo{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;opacity:.75}
+.p-logo__testo p{font-size:clamp(18px,1.6vw,22px);line-height:1.45}
+
+.motion .p-logo{height:240vh}
+.motion .p-logo__pin{position:sticky;top:0;height:100svh;min-height:0;padding:0;display:grid;grid-template-rows:1fr}
+.motion .p-logo__testo{position:absolute;left:var(--pad);bottom:7vh;opacity:0}
+.motion .p-logo__anello circle{stroke-dashoffset:1}
+.motion .p-logo__disco{clip-path:circle(0% at 50% 50%)}
+@media (max-width:720px){
+  .motion .p-logo__testo{right:var(--pad);bottom:5vh}
+  .motion .p-logo__anello,.motion .p-logo__disco{margin-bottom:18vh}
+}
+
+/* ---------- 3 · Colori a tutto schermo, impilati ---------- */
+.p-colori__campione{
+  min-height:100svh;padding:var(--pad);
+  display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+}
+.p-colori__campione--1{background:var(--p-scuro);color:#fff}
+.p-colori__campione--2{background:var(--p-medio);color:#fff}
+.p-colori__campione--3{background:var(--p-chiaro);color:var(--p-scuro)}
+.p-colori__nome{font-size:clamp(64px,19vw,320px)}
+.p-colori__meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:20px;font-weight:500}
+.motion .p-colori__campione{position:sticky;top:0;height:100svh}
+
+/* ---------- 4 · Idea: le parole si accendono una alla volta ---------- */
+.p-idea{padding:24vh var(--pad);background:#fff;color:#000}
+.p-idea__frase{font-size:clamp(44px,7.6vw,124px);max-width:15ch}
+.p-idea__sotto{margin-top:44px;font-size:19px;line-height:1.6;max-width:46ch}
+.motion .p-idea__frase .w{opacity:.14}
+
+/* ---------- 5 · Carosello a ventaglio ---------- */
+.p-carosello{background:var(--p-scuro);color:#fff;padding:14vh var(--pad)}
+.p-carosello__pin{display:flex;flex-direction:column-reverse;gap:40px}
+.p-carosello__mazzo{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+}
+.p-carosello__mazzo img{width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.p-carosello__testo{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px}
+.p-carosello__testo h2{font-size:clamp(24px,2.4vw,36px);font-weight:700;font-stretch:80%;line-height:1.1}
+.p-carosello__testo p{max-width:48ch}
+@media (max-width:720px){.p-carosello__mazzo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.motion .p-carosello{height:300vh;padding:0}
+.motion .p-carosello__pin{
+  position:sticky;top:0;height:100svh;overflow:hidden;
+  display:grid;place-items:center;perspective:1600px;
+}
+.motion .p-carosello__mazzo{
+  display:block;position:relative;
+  width:min(24vw,270px);aspect-ratio:4/5;transform-style:preserve-3d;
+}
+.motion .p-carosello__mazzo li{position:absolute;inset:0;will-change:transform}
+.motion .p-carosello__mazzo img{height:100%}
+.motion .p-carosello__testo{position:absolute;left:var(--pad);right:var(--pad);bottom:6vh}
+@media (max-width:720px){
+  .motion .p-carosello__mazzo{width:36vw;margin-bottom:12vh}
+}
+
+/* ---------- 6 · Due telefoni (disegnati in CSS) ---------- */
+.p-telefoni{
+  padding:18vh var(--pad);
+  background:var(--p-chiaro);color:var(--p-scuro);
+}
+.p-telefoni__coppia{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(40px,7vw,110px)}
+.telefono{
+  position:relative;width:min(78vw,330px);aspect-ratio:9/19.3;
+  border-radius:52px;background:#0c0c0c;padding:12px;
+  box-shadow:0 60px 120px -40px rgba(0,0,0,.45),inset 0 0 0 2px #2c2c2c;
+}
+.telefono--due{margin-top:clamp(0px,10vh,120px)}
+.telefono__schermo{
+  position:relative;width:100%;height:100%;
+  border-radius:41px;overflow:hidden;background:#fff;color:#111;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  container-type:size;
+}
+.telefono__isola{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:32%;height:26px;border-radius:20px;background:#000;z-index:3}
+
+.profilo{padding:54px 0 10px}
+.profilo__testa{display:flex;align-items:center;gap:14px;padding:0 14px}
+.profilo__avatar{
+  width:72px;height:72px;flex:none;border-radius:50%;
+  border:1px solid #e3e3e3;
+  background:#fff var(--p-logo) center/70% no-repeat;
+}
+.profilo__avatar--mini{width:30px;height:30px}
+.profilo__nome{font-size:15px;font-weight:700}
+.profilo__bio{margin-top:2px;font-size:12.5px;line-height:1.4;color:#333}
+.profilo__azioni{margin:12px 14px 0;display:flex;gap:6px}
+.profilo__azioni span{flex:1;text-align:center;font-size:12.5px;font-weight:600;padding:7px 0;border-radius:8px;background:#efefef}
+.profilo__griglia{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:12px}
+.profilo__griglia img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.motion .profilo{animation:feed 26s cubic-bezier(.65,0,.35,1) infinite alternate}
+@keyframes feed{
+  0%,12%{transform:translateY(0)}
+  88%,100%{transform:translateY(calc(-100% + 100cqh))}
+}
+
+.post__testa{display:flex;align-items:center;gap:8px;padding:52px 12px 10px;font-size:13px;font-weight:600}
+.post__carosello{overflow-x:auto;scroll-snap-type:x mandatory}
+.post__nastro{display:flex}
+.post__nastro img{flex:none;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start}
+.motion .post__carosello{overflow:hidden}
+.motion .post__nastro{transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.post__punti{display:flex;justify-content:center;gap:5px;padding:10px 0}
+.post__punti i{width:6px;height:6px;border-radius:50%;background:#cfcfcf;transition:background-color .3s}
+.post__punti i.is-on{background:#2b7fd9}
+.post__didascalia{padding:2px 12px;font-size:12.5px;line-height:1.45}
+.p-telefoni__testo{text-align:center;font-size:clamp(18px,1.6vw,22px);margin:56px auto 0;max-width:40ch;font-weight:500}
+
+/* ---------- 7 · Piano editoriale ---------- */
+.p-piano{padding:16vh 0;overflow:hidden;background:var(--p-scuro);color:#fff}
+.p-piano h2{margin:0 var(--pad) 12px;font-size:clamp(52px,9vw,150px)}
+.p-piano__sotto{margin:0 var(--pad) 56px;font-size:19px;opacity:.85}
+.p-piano__fila{display:flex;gap:14px;width:max-content;margin-bottom:14px;will-change:transform}
+.p-piano__fila img{width:clamp(130px,15vw,230px);aspect-ratio:4/5;object-fit:cover}
+
+/* ---------- 8 · Rubriche ---------- */
+.p-rubriche{padding:18vh var(--pad);background:var(--p-chiaro);color:var(--p-scuro)}
+.p-rubriche li{
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;
+  gap:24px;align-items:center;padding:28px 0;
+  border-top:1px solid color-mix(in srgb,var(--p-scuro) 25%,transparent);
+}
+.p-rubriche li:last-child{border-bottom:1px solid color-mix(in srgb,var(--p-scuro) 25%,transparent)}
+.p-rubriche h3{font-size:clamp(36px,5.4vw,86px)}
+.p-rubriche p{max-width:36ch}
+.p-rubriche img{width:clamp(80px,7vw,110px);aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+@media (max-width:720px){.p-rubriche li{grid-template-columns:1fr;gap:14px}}
+
+/* ---------- 9 · Crediti e prossimo lavoro ---------- */
+.p-crediti{padding:16vh var(--pad) 10vh;display:flex;flex-direction:column;gap:70px;background:#fff;color:#000}
+.p-crediti__lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:900px}
+.p-crediti__lista dt{color:#666;margin-bottom:6px}
+@media (max-width:560px){.p-crediti__lista{grid-template-columns:1fr}}
+.p-crediti__prossimo{text-decoration:none;display:block;align-self:flex-start}
+.p-crediti__prossimo small{display:block;color:#666;font-size:15px;margin-bottom:10px}
+.p-crediti__prossimo span{font-size:clamp(48px,10vw,170px)}
+.p-crediti__prossimo:hover span{text-decoration:underline;text-decoration-thickness:.04em;text-underline-offset:.08em}
