@@ -193,6 +193,15 @@ html.lenis,html.lenis body{height:auto}
 .piede a{text-decoration:none}
 .piede a:hover{text-decoration:underline}
 
+/* ---------- Pagine di testo (privacy) ---------- */
+.testo-legale{max-width:760px;margin:0 auto;padding:clamp(110px,16vh,160px) var(--pad) 12vh}
+.testo-legale h1{font-size:clamp(48px,8vw,110px);margin-bottom:28px}
+.testo-legale h2{font-size:22px;font-weight:700;margin:44px 0 10px}
+.testo-legale p{margin-bottom:14px;color:#222}
+.testo-legale__intro{font-size:clamp(19px,1.7vw,23px);line-height:1.45}
+.testo-legale a{text-underline-offset:3px}
+.testo-legale__data{margin-top:44px;font-size:14px;color:var(--grigio)!important}
+
 /* ---------- Movimento ridotto: tutto fermo ---------- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}

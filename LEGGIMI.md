@@ -103,9 +103,11 @@ swift strumenti/webvideo.swift "percorso/del/video.mp4" video/nome.mp4 1280 1000
 
 Crea una versione larga 1280 px, a circa 1 Mbit/s, senza audio (sul sito i video sono muti): 44 secondi pesano circa 5 MB. Per l'immagine di copertina: `qlmanage -t -s 1280 -o video video/nome.mp4` crea un PNG, da convertire in JPG.
 
+## Privacy e cookie
+
+Il sito non usa cookie e non ha statistiche, quindi non serve il banner. La pagina `privacy.html` spiega cosa succede ai dati (log di GitHub Pages, messaggi via email e WhatsApp) ed è collegata nel piè di pagina di tutte le pagine. Se un giorno aggiungi statistiche (per esempio Google Analytics), un video di YouTube o una mappa di Google, il banner diventa necessario e la pagina va aggiornata.
+
 ## Cose da completare
 
 - Logo originale dello Studio Pennisi: sostituisci `img/pennisi-logo.png` (o cambia `--p-logo` nel `<body>`).
 - Anno del logo: "Il logo · ANNO" nella pagina Pennisi.
-- Ritratto in "Chi sono": istruzioni nel commento in `index.html`.
-- Nome del fotografo delle foto di Fishmood: "FOTOGRAFO DA-INSERIRE" in `progetti/fishmood.html` (due punti: sezione Le foto e crediti).

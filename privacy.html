@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy e cookie — Irene Gambuzzi</title>
+<meta name="description" content="Informativa privacy e cookie del sito irenegambuzzi.it: nessun cookie, nessuna statistica, quali dati tratto quando mi scrivi.">
+<link rel="canonical" href="https://irenegambuzzi.it/privacy.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<script>
+(function (d) {
+  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  d.classList.add('js');
+  if (!calmo) d.classList.add('motion');
+  try {
+    if (!calmo && sessionStorage.getItem('ig-shutter')) { d.classList.add('shutter-in'); }
+    sessionStorage.removeItem('ig-shutter');
+  } catch (e) {}
+})(document.documentElement);
+</script>
+
+<link rel="preload" href="fonts/archivo-wdth-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span>Apri</span></div>
+<div class="shutter shutter--top" aria-hidden="true"></div>
+<div class="shutter shutter--bot" aria-hidden="true"></div>
+
+<header class="bar">
+  <a href="./" aria-label="Irene Gambuzzi, pagina iniziale">Irene Gambuzzi</a>
+  <nav aria-label="Menu principale">
+    <ul>
+      <li><a href="./#lavori">Lavori</a></li>
+      <li><a href="./#servizi">Servizi</a></li>
+      <li><a href="./#contatti">Contatti</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="contenuto" class="testo-legale">
+  <h1 class="big">Privacy e cookie</h1>
+  <p class="testo-legale__intro">In breve: questo sito non usa cookie e non raccoglie statistiche. Tratto i tuoi dati solo se mi scrivi, e solo per risponderti.</p>
+
+  <h2>Chi tratta i dati</h2>
+  <p>Irene Gambuzzi, P. IVA 03969180367, Mirandola (Modena).<br>
+  Per qualsiasi domanda sulla privacy: <a href="mailto:info@irenegambuzzi.it">info@irenegambuzzi.it</a></p>
+
+  <h2>Cookie</h2>
+  <p>Il sito non usa cookie: niente statistiche, niente pubblicità, niente profilazione. Font, video e librerie sono caricati da questo sito, non da servizi esterni come Google. Per questo non c'è un banner da accettare.</p>
+  <p>L'unica cosa che il sito salva nel tuo browser è un segnale temporaneo (sessionStorage) che serve all'animazione quando passi da una pagina all'altra. Non contiene dati personali e si cancella da solo quando chiudi la scheda.</p>
+
+  <h2>Dati di navigazione</h2>
+  <p>Il sito è ospitato su GitHub Pages, un servizio di GitHub Inc. (Stati Uniti). Come ogni server, GitHub registra l'indirizzo IP di chi visita le pagine per motivi di sicurezza. Io non ho accesso a questi dati e non li uso. Il trasferimento verso gli Stati Uniti avviene con le garanzie previste dal Regolamento europeo (GDPR). Trovi i dettagli nell'<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">informativa privacy di GitHub</a>.</p>
+
+  <h2>Se mi scrivi</h2>
+  <p>Quando mi scrivi per email o su WhatsApp ricevo il tuo nome, i tuoi contatti e quello che mi racconti. Li uso solo per risponderti, per prepararti un preventivo e, se lavoriamo insieme, per il lavoro e le fatture. Non li passo a nessuno e non li uso per pubblicità.</p>
+  <p>La base giuridica è la tua richiesta e l'eventuale contratto tra noi (art. 6.1.b GDPR); per le fatture, gli obblighi di legge (art. 6.1.c). Conservo i messaggi per il tempo che serve a rispondere e a seguire il lavoro; i documenti fiscali per dieci anni, come prevede la legge.</p>
+  <p>WhatsApp è un servizio di Meta: se mi scrivi lì, valgono anche le sue regole sulla privacy.</p>
+
+  <h2>I tuoi diritti</h2>
+  <p>Puoi chiedermi in qualsiasi momento di vedere i tuoi dati, correggerli, cancellarli, limitarne l'uso, opporti al trattamento o riceverne una copia: basta scrivere a <a href="mailto:info@irenegambuzzi.it">info@irenegambuzzi.it</a>. Se pensi che i tuoi dati siano trattati in modo scorretto puoi rivolgerti al <a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+
+  <p class="testo-legale__data">Ultimo aggiornamento: 21 novembre 2026</p>
+</main>
+
+<footer class="piede">
+  <span>© 2026 Irene Gambuzzi · P. IVA 03969180367</span>
+  <span class="piede__link"><a href="privacy.html" aria-current="page">Privacy e cookie</a> · <a href="./#contatti">Contatti</a></span>
+</footer>
+
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/lenis.min.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
