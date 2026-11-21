@@ -81,7 +81,7 @@ La pagina Pennisi è il modello.
    ```
 
 3. Cambia `<title>`, meta description, i tag `og:` (anche l'immagine 1200×630) e `canonical`.
-4. Cambia testi e immagini sezione per sezione. Le sezioni sono indipendenti: se un progetto non ha, per esempio, i telefoni, cancella tutta la `<section class="p-telefoni">` e il resto continua a funzionare. Le sezioni sono: `.p-intro`, `.p-logo`, `.p-colori`, `.p-idea`, `.p-carosello`, `.p-telefoni`, `.p-piano`, `.p-rubriche`, `.p-crediti`.
+4. Cambia testi e immagini sezione per sezione. Le sezioni sono indipendenti: se un progetto non ha, per esempio, i telefoni, cancella tutta la `<section class="p-telefoni">` e il resto continua a funzionare. Le sezioni sono: `.p-intro`, `.p-logo`, `.p-colori`, `.p-idea`, `.p-carosello`, `.p-telefoni`, `.p-piano`, `.p-rubriche`, `.p-crediti`. In più ci sono `.p-fogli` (stampati che arrivano sul tavolo uno alla volta, per esempio i menù: la posizione di ogni foglio sta in `data-x`, `data-y`, `data-r`) e `.p-galleria` (foto in orizzontale). Per post quadrati aggiungi `p-carosello--quadrato` e `p-telefoni--quadrato` alla sezione. Esempio completo: `progetti/fishmood.html`.
 5. Ogni immagine ha `width` e `height` reali e un `alt` che descrive cosa si vede.
 6. In homepage (`index.html`, sezione Lavori) trasforma la scheda del progetto da `<article class="card … card--presto">` a link:
 
@@ -98,3 +98,4 @@ La pagina Pennisi è il modello.
 - Logo originale dello Studio Pennisi: sostituisci `img/pennisi-logo.png` (o cambia `--p-logo` nel `<body>`).
 - Anno del logo: "Il logo · ANNO" nella pagina Pennisi.
 - Ritratto in "Chi sono": istruzioni nel commento in `index.html`.
+- Nome del fotografo delle foto di Fishmood: "FOTOGRAFO DA-INSERIRE" in `progetti/fishmood.html` (due punti: sezione Le foto e crediti).

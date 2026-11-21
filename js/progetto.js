@@ -112,6 +112,41 @@
     });
   }
 
+  /* ---------- Fogli: arrivano sul tavolo uno alla volta ---------- */
+  var tavolo = $('.p-fogli__tavolo');
+  if (tavolo) {
+    // posizione finale di ogni foglio: data-x / data-y in % del tavolo, data-r in gradi
+    var posa = function (li) {
+      var w = tavolo.clientWidth, telefono = w <= 820;
+      return {
+        x: (parseFloat(li.getAttribute('data-x')) || 0) / 100 * w * (telefono ? 0.55 : 1),
+        y: (parseFloat(li.getAttribute('data-y')) || 0) / 100 * tavolo.clientHeight
+      };
+    };
+    var tf = gsap.timeline({
+      scrollTrigger: { trigger: '.p-fogli', start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true }
+    });
+    $$('li', tavolo).forEach(function (li) {
+      var r = parseFloat(li.getAttribute('data-r')) || 0;
+      tf.fromTo(li,
+        { xPercent: -50, yPercent: -50, x: function () { return posa(li).x; }, y: function () { return window.innerHeight; }, rotation: r * 3 },
+        { xPercent: -50, yPercent: -50, x: function () { return posa(li).x; }, y: function () { return posa(li).y; }, rotation: r, ease: 'power3.out', duration: 1 });
+    });
+    tf.to({}, { duration: 0.4 });
+  }
+
+  /* ---------- Galleria: lo scroll verticale la muove in orizzontale (solo computer) ---------- */
+  if ($('.p-galleria__track')) {
+    gsap.matchMedia().add('(min-width: 821px)', function () {
+      var tr = $('.p-galleria__track');
+      gsap.fromTo(tr, { x: 0 }, {
+        x: function () { return -(tr.scrollWidth - window.innerWidth); },
+        ease: 'none',
+        scrollTrigger: { trigger: '.p-galleria', start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true }
+      });
+    });
+  }
+
   /* ---------- 7 · Piano: due file di copertine in direzioni opposte ---------- */
   if ($('.p-piano')) {
     var st = { trigger: '.p-piano', start: 'top bottom', end: 'bottom top', scrub: true };
