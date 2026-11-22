@@ -94,6 +94,20 @@
     IG.cursor = cursor;
   }
 
+  /* ---------- Barra: sul telefono si nasconde scorrendo giù, torna scorrendo su ---------- */
+  var bar = document.querySelector('.bar');
+  if (bar) {
+    var ultimo = window.scrollY, piccolo = window.matchMedia('(max-width: 820px)');
+    var guarda = function () {
+      var y = window.scrollY;
+      if (!piccolo.matches || y < 80 || y < ultimo - 4) bar.classList.remove('bar--via');
+      else if (y > ultimo + 4) bar.classList.add('bar--via');
+      ultimo = y;
+    };
+    window.addEventListener('scroll', guarda, { passive: true });
+    bar.addEventListener('focusin', function () { bar.classList.remove('bar--via'); });
+  }
+
   /* ---------- Ricalcolo dopo font e immagini ---------- */
   if (hasGsap) {
     var refresh = function () { ScrollTrigger.refresh(); };

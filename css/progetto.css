@@ -302,3 +302,24 @@
   .motion .p-galleria__pin{position:sticky;top:0;height:100svh;overflow:hidden}
   .motion .p-galleria__track{overflow:visible;width:max-content;scroll-snap-type:none;padding-bottom:0}
 }
+
+/* ==========================================================================
+   Telefono: meno vuoti, telefoni più piccoli, video che non si taglia
+   ========================================================================== */
+@media (max-width:720px){
+  .p-idea{padding:12vh var(--pad)}
+  .p-idea__sotto{margin-top:28px;font-size:18px}
+  .p-telefoni{padding:11vh var(--pad)}
+  .p-telefoni__coppia{gap:36px}
+  .telefono{width:min(72vw,290px)}
+  .telefono--due{margin-top:0}
+  .p-telefoni__testo{margin-top:36px}
+  .p-piano{padding:11vh 0}
+  .p-piano__sotto{margin-bottom:32px}
+  .p-rubriche{padding:11vh var(--pad)}
+  .p-crediti{padding:11vh var(--pad) 8vh;gap:48px}
+  .p-sequenza{padding:10vh var(--pad);gap:56px}
+  .p-capitolo{padding:14vh var(--pad) 6vh}
+  .p-galleria{padding:11vh 0}
+  .motion .p-video{height:200vh}
+}

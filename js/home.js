@@ -129,10 +129,16 @@
       var bh = bw * 9 / 16;
       return 'inset(' + Math.max(0, (h - bh) / 2) + 'px ' + (w - bw) / 2 + 'px round ' + (w <= 720 ? 14 : 18) + 'px)';
     };
+    // sul telefono il video si allarga fino ai bordi ma resta 16:9, così non si taglia
+    var pieno = function () {
+      var w = pin.clientWidth, h = pin.clientHeight;
+      if (w > 720) return 'inset(0px 0px round 0px)';
+      return 'inset(' + Math.max(0, (h - w * 9 / 16) / 2) + 'px 0px round 0px)';
+    };
     gsap.timeline({
       scrollTrigger: { trigger: reel, start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true }
     })
-      .fromTo(box, { clipPath: margini }, { clipPath: 'inset(0px 0px round 0px)', ease: 'power2.inOut', duration: 1 })
+      .fromTo(box, { clipPath: margini }, { clipPath: pieno, ease: 'power2.inOut', duration: 1 })
       .fromTo(parola, { x: function () { return pin.clientWidth; }, yPercent: -50 },
         { x: function () { return -parola.offsetWidth; }, yPercent: -50, ease: 'none', duration: 1.3 })
       .fromTo('.reel__didascalia', { opacity: 0 }, { opacity: 1, duration: 0.3 })

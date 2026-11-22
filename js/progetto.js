@@ -166,7 +166,11 @@
       return 'inset(' + Math.max(0, (h - bh) / 2) + 'px ' + (w - bw) / 2 + 'px round ' + (w <= 720 ? 14 : 18) + 'px)';
     };
     var tl = gsap.timeline({ scrollTrigger: { trigger: s, start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true } })
-      .fromTo(box, { clipPath: margini }, { clipPath: 'inset(0px 0px round 0px)', ease: 'power2.inOut', duration: 1 });
+      .fromTo(box, { clipPath: margini }, { clipPath: function () {
+        var w = pin.clientWidth, h = pin.clientHeight;
+        // sul telefono il video resta 16:9: si allarga ai bordi senza tagliarsi
+        return w > 720 ? 'inset(0px 0px round 0px)' : 'inset(' + Math.max(0, (h - w * 9 / 16) / 2) + 'px 0px round 0px)';
+      }, ease: 'power2.inOut', duration: 1 });
     var cap = s.querySelector('.p-video__didascalia');
     if (cap) tl.fromTo(cap, { opacity: 0 }, { opacity: 1, duration: 0.3 });
     tl.to({}, { duration: 0.3 });

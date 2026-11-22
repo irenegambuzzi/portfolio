@@ -256,3 +256,25 @@ a.card:hover h3{text-decoration-color:currentColor}
   .contatti__pulsanti{flex-direction:column;width:100%}
   .contatti__pulsanti .pill{width:100%}
 }
+
+/* ==========================================================================
+   Telefono: meno vuoti, schede più compatte, video che non si taglia
+   ========================================================================== */
+@media (max-width:720px){
+  .apertura__nome{font-size:clamp(64px,18vw,84px)}
+  .motion .reel{height:220vh}
+  .lavori{padding:11vh var(--pad) 9vh}
+  .lavori__testa{margin-bottom:5vh}
+  .lavori__griglia{row-gap:44px}
+  .card__media{aspect-ratio:1}
+  .card--larga .card__media{aspect-ratio:4/3}
+  .card__info{flex-direction:column;align-items:flex-start;gap:4px;margin-top:12px}
+  .card__cosa{text-align:left}
+  .servizi{padding:11vh var(--pad)}
+  .servizi h2{margin-bottom:5vh}
+  .svc{padding:28px 0;gap:14px}
+  .svc__mini img{width:min(40vw,170px)}
+  .chi{padding:11vh var(--pad)}
+  .fuori{padding:11vh 0}
+  .contatti{min-height:0;padding:12vh var(--pad) 8vh;gap:48px}
+}
