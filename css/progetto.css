@@ -435,9 +435,10 @@
 .tv__pannello{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(12px,2vw,22px);padding:0 4px}
 .tv__griglia{flex:1;height:22px;background:repeating-linear-gradient(to right,#141210 0 3px,transparent 3px 7px);border-radius:3px;opacity:.9}
 .tv__marca{font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.45}
-.tv__manopola{width:44px;height:44px;border-radius:50%;border:0;padding:0;cursor:pointer;flex:none;
+.tv__manopola{width:44px;height:44px;border-radius:50%;border:0;padding:0;flex:none;
   background:radial-gradient(circle at 35% 30%,#6b645c,#26221e 70%);box-shadow:0 3px 6px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.15);position:relative}
 .tv__manopola::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:12px;margin-left:-1.5px;border-radius:2px;background:#d9d4cc;transition:transform .4s var(--ease-out);transform-origin:50% 16px}
+button.tv__manopola{cursor:pointer}
 .tv__manopola[aria-pressed="true"]::after{transform:rotate(120deg)}
 .tv__manopola:focus-visible{outline:2px solid #e9e7e2;outline-offset:4px}
 .tv__piedi{display:flex;justify-content:space-between;width:min(60vw,480px);margin:0 auto}
