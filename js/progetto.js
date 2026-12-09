@@ -36,6 +36,38 @@
     }).observe(car);
   })();
 
+  /* ---------- TV: si accende quando arrivi, l'audio parte solo se lo chiedi ---------- */
+  $$('.tv').forEach(function (tv) {
+    var v = tv.querySelector('video');
+    var bottoni = $$('[data-audio]');
+    v.removeAttribute('controls');
+    v.muted = true;
+    var aggiorna = function () {
+      bottoni.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(!v.muted));
+        var t = b.querySelector('[data-testo]');
+        if (t) t.textContent = v.muted ? t.getAttribute('data-spento') : t.getAttribute('data-acceso');
+      });
+    };
+    bottoni.forEach(function (b) {
+      b.addEventListener('click', function () {
+        v.muted = !v.muted;
+        if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        aggiorna();
+      });
+    });
+    aggiorna();
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) {
+        tv.classList.add('is-accesa');
+        // con il movimento ridotto il video parte solo se lo chiedi
+        if (IG.motion || !v.muted) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      } else {
+        v.pause();
+      }
+    }, { threshold: 0.45 }).observe(tv);
+  });
+
   if (!IG.motion) return; // da qui in poi solo movimento
 
   var root = document.documentElement;
@@ -199,6 +231,51 @@
       });
     });
   }
+
+  /* ---------- Soglia: una lettera alla volta, poi il sottotitolo, poi la dedica ---------- */
+  $$('.p-soglia').forEach(function (s) {
+    var h = s.querySelector('h1');
+    var testo = h.textContent;
+    h.setAttribute('aria-label', testo);
+    // ogni parola resta intera (non va a capo a metà); la ß resta ß anche nel maiuscolo, come nel libro
+    h.innerHTML = testo.split(' ').map(function (parola) {
+      return '<span class="p-soglia__parola">' + parola.split('').map(function (c) {
+        return '<span class="l' + (c === 'ß' ? ' l--ss' : '') + '" aria-hidden="true">' + c + '</span>';
+      }).join('') + '</span>';
+    }).join(' ');
+    gsap.timeline({ delay: attesa + 0.3 })
+      .to(s.querySelector('.p-soglia__sopra'), { opacity: 0.6, duration: 0.8 })
+      .to(h.querySelectorAll('.l'), { opacity: 1, duration: 0.9, ease: 'power1.inOut', stagger: 0.11 })
+      .to(s.querySelector('.p-soglia__sotto'), { opacity: 0.75, duration: 1.2 }, '+=0.3')
+      .to(s.querySelector('.p-soglia__dedica'), { opacity: 0.5, duration: 1.2 }, '+=0.4');
+  });
+
+  /* ---------- Nebbia: ogni foto si schiarisce quando arriva al centro ---------- */
+  $$('.p-nebbia img').forEach(function (img) {
+    gsap.fromTo(img, { filter: 'blur(16px) brightness(1.18)', opacity: 0.35 }, {
+      filter: 'blur(0px) brightness(1)', opacity: 1, ease: 'none',
+      scrollTrigger: { trigger: img, start: 'top 95%', end: 'center 55%', scrub: true }
+    });
+  });
+
+  /* ---------- Reperti: compaiono uno dopo l'altro ---------- */
+  if ($('.p-reperti')) {
+    ScrollTrigger.batch('.p-reperti li', {
+      start: 'top 88%', once: true,
+      onEnter: function (lotto) {
+        gsap.fromTo(lotto, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.18 });
+      }
+    });
+  }
+
+  /* ---------- Velina: il foglio traslucido si solleva dal ritratto ---------- */
+  $$('.p-velina__foglio').forEach(function (f) {
+    var fig = f.parentElement;
+    gsap.fromTo(f, { yPercent: 0, rotation: 0, opacity: 1 }, {
+      yPercent: -105, rotation: -2.5, opacity: 0.0, ease: 'power1.in',
+      scrollTrigger: { trigger: fig, start: 'top 70%', end: 'center 40%', scrub: true }
+    });
+  });
 
   /* ---------- 7 · Piano: due file di copertine in direzioni opposte ---------- */
   if ($('.p-piano')) {

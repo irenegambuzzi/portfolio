@@ -93,6 +93,15 @@ La pagina Pennisi è il modello.
 7. In fondo alla pagina del progetto precedente, nel blocco "Prossimo lavoro", metti il link e il nome del nuovo.
 8. Aggiungi l'indirizzo in `sitemap.xml`.
 
+## Progetti personali
+
+La tesi `progetti/komm-susser-tod.html` usa sezioni pensate per i progetti personali, riutilizzabili:
+`.p-soglia` (apertura nera con titolo che compare lettera per lettera), `.p-nebbia` (foto che escono dalla foschia),
+`.p-reperti` (dettagli isolati e numerati), `.p-velina` (ritratti dietro un foglio traslucido che si solleva),
+`.p-tv` (un vecchio televisore con il video dentro e il pulsante per l'audio), più le varianti scure
+`.p-idea--scuro`, `.p-capitolo--scuro`, `.p-galleria--nera`, `.p-fogli--chiaro`.
+In homepage il blocco "Progetti personali" (`#progetti-personali`) sta dopo "Fuori orario".
+
 ## Preparare un video per il sito
 
 I video della fotocamera pesano troppo. Dal Terminale, nella cartella `portfolio`:
@@ -100,6 +109,8 @@ I video della fotocamera pesano troppo. Dal Terminale, nella cartella `portfolio
 ```
 swift strumenti/webvideo.swift "percorso/del/video.mp4" video/nome.mp4 1280 1000000
 ```
+
+Aggiungi `audio` in fondo per tenere la colonna sonora (come per il film della tesi).
 
 Crea una versione larga 1280 px, a circa 1 Mbit/s, senza audio (sul sito i video sono muti): 44 secondi pesano circa 5 MB. Per l'immagine di copertina: `qlmanage -t -s 1280 -o video video/nome.mp4` crea un PNG, da convertire in JPG.
 
@@ -111,3 +122,4 @@ Il sito non usa cookie e non ha statistiche, quindi non serve il banner. La pagi
 
 - Logo originale dello Studio Pennisi: sostituisci `img/pennisi-logo.png` (o cambia `--p-logo` nel `<body>`).
 - Anno del logo: "Il logo · ANNO" nella pagina Pennisi.
+- Musica del film della tesi: "MUSICA DA-INSERIRE" nei crediti di `progetti/komm-susser-tod.html`.
