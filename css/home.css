@@ -236,7 +236,7 @@ a.card:hover h3{text-decoration-color:currentColor}
   .fuori__track figure{height:min(62vh,440px)}
 }
 @media (min-width:821px){
-  .motion .fuori{height:340vh;padding:0}
+  .motion .fuori{height:560vh;padding:0}
   .motion .fuori__pin{position:sticky;top:0;height:100svh;overflow:hidden}
   .motion .fuori__track{overflow:visible;width:max-content;scroll-snap-type:none;padding-bottom:0}
 }

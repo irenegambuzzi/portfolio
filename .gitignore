@@ -1,2 +1,4 @@
 .DS_Store
 ._*
+# copie create dalla sincronizzazione di iCloud (es. "index 2.html")
+* 2.*
